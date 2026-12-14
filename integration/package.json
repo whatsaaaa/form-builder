@@ -8,7 +8,7 @@
     "type-check": "tsc --noEmit && tsc --noEmit -p examples/preact && tsc --noEmit -p examples/solid && tsc --noEmit -p examples/qwik && ngc --noEmit -p examples/angular/tsconfig.json && svelte-check --tsconfig examples/svelte/tsconfig.json --fail-on-warnings"
   },
   "devDependencies": {
-    "@analogjs/vite-plugin-angular": "^2.9.6",
+    "@analogjs/vite-plugin-angular": "^3.0.0",
     "@angular/build": "^22.2.6",
     "@angular/common": "^22.2.5",
     "@angular/compiler": "^22.2.5",
