@@ -1,5 +1,17 @@
 # @whatsaaaa/form-builder-schema
 
+## 1.0.0
+
+### Major Changes
+
+- [#55](https://github.com/whatsaaaa/form-builder/pull/55) [`437962d`](https://github.com/whatsaaaa/form-builder/commit/437962da55433b2cde556580e85252b55f2e3325) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - 1.0. From here the package follows semantic versioning: a patch fixes bugs, a minor adds, and only a major breaks. What that covers is in the stability policy, https://whatsaaaa.github.io/form-builder/guide/stability, and the versions of Valibot, Formisch and TypeScript it supports are in https://whatsaaaa.github.io/form-builder/guide/support. Definitions keep `version: "1"` for all of 1.x. Coming from 0.x, every change on the way to 1.0 and how to update is in https://whatsaaaa.github.io/form-builder/guide/migrating-to-1.0.
+
+### Minor Changes
+
+- [#88](https://github.com/whatsaaaa/form-builder/pull/88) [`482379a`](https://github.com/whatsaaaa/form-builder/commit/482379a5b9e07e50eb24177c94c7ffd62050dd18) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - `FillsRun` has `reset()`, to call after the form is reset, like with Formisch's `reset`. It starts the fills again on the input the form holds, as `open()` and `start()` do: it aborts every pending call, each trigger's value counts as handled and no field as edited, so the next value sets every field the user hasn't changed since, and once the form is started, the fills of each trigger that starts from its default run again, as starting values. Pass `given` when the reset gives the form another initial input: a trigger it has a key for fills nothing, and no fill sets a field it has a key for as the form starts.
+
+- [#71](https://github.com/whatsaaaa/form-builder/pull/71) [`34bf706`](https://github.com/whatsaaaa/form-builder/commit/34bf7066eed14d01cac945b3b865bd56a425120b) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - Extensions can fill fields from the value of another: `ctx.fill(trigger, fill)` adds a fill on a field, and each new value of that field sets the fields the fill names, with values the definition holds, like a map, or that come later, like from a server. `builder.getFills(json)` runs them in a form, in any framework: `open()` them on the form's `getInput`, `setInput` and `setStartInput`, `start()` the run once the form is on the page, and call `update()` after each change of the input. A fill sets only the fields the user hasn't edited since the last fill, unless its `overwrite` is `'always'`, and fits each value to its field. A new value of the trigger aborts the call before it through its `AbortSignal`, and a trigger that loses its value blanks every field its fill sets. As the form starts, a fill runs only for a trigger that starts from its default, never for one the app's initial input gives, so a saved record keeps its values, and `getInitialInput()` has the values of the fills written in the definition. `run.state` says what is pending, and errors go to `onError`. Fills that set each other's triggers in a loop are a `cycle` issue, and the new issue code `unknown_source` is for a source of values an extension doesn't know. `ResolvedField` has the field's `role`. The new types are `Fills`, `FillsForm`, `FillsRun`, `FillsState`, `OpenFillsOptions`, `FillErrorInfo`, `TargetFill`, `FillContext`, `FillResult` and `FillTriggerValue`. Every rule is in https://whatsaaaa.github.io/form-builder/guide/extensions#fills.
+
 ## 1.0.0-rc.3
 
 ### Patch Changes

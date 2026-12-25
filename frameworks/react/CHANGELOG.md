@@ -1,5 +1,22 @@
 # @whatsaaaa/form-builder-react
 
+## 1.0.0
+
+### Major Changes
+
+- [#55](https://github.com/whatsaaaa/form-builder/pull/55) [`437962d`](https://github.com/whatsaaaa/form-builder/commit/437962da55433b2cde556580e85252b55f2e3325) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - 1.0. From here the package follows semantic versioning: a patch fixes bugs, a minor adds, and only a major breaks. What that covers, including the parts of Formisch the adapter reads outside Formisch's own semver, is in the stability policy, https://whatsaaaa.github.io/form-builder/guide/stability, and the versions it supports are in https://whatsaaaa.github.io/form-builder/guide/support. Its peer `@whatsaaaa/form-builder-schema` is now 1.x: update the two together. Coming from 0.x, every change on the way to 1.0 and how to update is in https://whatsaaaa.github.io/form-builder/guide/migrating-to-1.0.
+
+### Minor Changes
+
+- [#83](https://github.com/whatsaaaa/form-builder/pull/83) [`9820092`](https://github.com/whatsaaaa/form-builder/commit/98200920978d672a1fdf877610dd17bd11907e4d) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - `useJsonForm` runs the fills of the definition, like the `fills` of `@whatsaaaa/form-builder-fills`: each new value of a trigger sets the fields of its fill, and a trigger that loses its value blanks them. The values of a map are in the initial input on the first render, and the fills of sources the form starts with run once it is mounted, as values it starts with, so the form isn't dirty. A trigger that `initialInput` has a key for fills nothing as the form starts. `jsonForm.fills` says what waits for a source, `pending` and `isPending(path)`, and is a new object only when that changes, so disable the submit button while `fills.pending` isn't empty. Each value field component gets a `pending` prop in a form with fills. The new option `onFillError` gets each error of a fill, with the trigger and its value, and without it the error is thrown like an uncaught one. Next and `goTo()` forward wait for pending fills before they validate, and move among the steps on show for the values the fills set. `jsonForm.reset()` resets the whole form, like Formisch's `reset` with the same options but `keepInput`, with an `initialInput` that goes over the definition's defaults like the option's, and starts the fills again, as when the form was mounted, so the next value sets every field the user hasn't edited since, and the steps from the first one. `FillsState` and `FillErrorInfo` are exported. Every rule is in https://whatsaaaa.github.io/form-builder/frameworks/react#fills.
+
+- [#58](https://github.com/whatsaaaa/form-builder/pull/58) [`7b8a4e4`](https://github.com/whatsaaaa/form-builder/commit/7b8a4e472dc1afe794ddb28b97a79fa23642c188) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - `useJsonForm` takes `initialInput`: the values the form starts with, like a record to edit. They go over the definition's defaults, so a field without a key keeps its `default`, in groups and in the items of lists too, and a key that is there wins, so `undefined` starts a field blank. Pass the input of the old form to keep what the user typed when you build the form again with a new `key`, like for another language. With `useJsonForm<TInput>()` it is typed by your input type, with every key optional. `UseJsonFormOptions` has a type parameter for that, the form's schema, which defaults to `BuiltSchema`. Every rule is in https://whatsaaaa.github.io/form-builder/api/react/UseJsonFormOptions#initial-input.
+
+### Patch Changes
+
+- Updated dependencies [[`482379a`](https://github.com/whatsaaaa/form-builder/commit/482379a5b9e07e50eb24177c94c7ffd62050dd18), [`34bf706`](https://github.com/whatsaaaa/form-builder/commit/34bf7066eed14d01cac945b3b865bd56a425120b), [`437962d`](https://github.com/whatsaaaa/form-builder/commit/437962da55433b2cde556580e85252b55f2e3325)]:
+  - @whatsaaaa/form-builder-schema@1.0.0
+
 ## 1.0.0-rc.3
 
 ### Minor Changes

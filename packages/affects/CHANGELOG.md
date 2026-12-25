@@ -1,5 +1,12 @@
 # @whatsaaaa/form-builder-affects
 
+## 0.2.2
+
+### Patch Changes
+
+- Updated dependencies [[`482379a`](https://github.com/whatsaaaa/form-builder/commit/482379a5b9e07e50eb24177c94c7ffd62050dd18), [`34bf706`](https://github.com/whatsaaaa/form-builder/commit/34bf7066eed14d01cac945b3b865bd56a425120b), [`437962d`](https://github.com/whatsaaaa/form-builder/commit/437962da55433b2cde556580e85252b55f2e3325)]:
+  - @whatsaaaa/form-builder-schema@1.0.0
+
 ## 0.2.2-rc.0
 
 ### Patch Changes
