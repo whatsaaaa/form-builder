@@ -26,7 +26,7 @@ allowBuilds:
 catalog:
   '@types/node': ^24.13.4
   '@whatsaaaa/tsconfig': ^1.0.0
-  typescript: ~6.0.3
+  typescript: ~7.1.0
   valibot: ^1.5.0
   vue-tsc: ^3.3.11
 
