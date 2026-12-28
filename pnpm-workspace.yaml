@@ -24,7 +24,7 @@ allowBuilds:
 
 # Versions shared by more than one workspace package. Reference them with `catalog:`.
 catalog:
-  '@types/node': ^24.13.4
+  '@types/node': ^26.0.0
   '@whatsaaaa/tsconfig': ^1.0.0
   typescript: ~6.0.3
   valibot: ^1.5.0
